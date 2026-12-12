@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eletricista Residencial em Santos</title>
+  <!-- META DESCRIÇÃO: inserida logo abaixo do <title> dentro do <head> -->
+  <meta name="description" content="Eletricista residencial em Santos com Milton Ramos (+30 anos). Troca de voltagem 220V para 127V, chuveiros, ventiladores e fuga de energia conforme a NBR 5410." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="page-service">
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#main-nav" class="skip-link">Pular para a navegação</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-title">Eletricista Residencial em Santos</a>
+      <button type="button" class="menu-toggle" aria-controls="header-right" aria-expanded="false" aria-label="Abrir menu de navegação">☰</button>
+      <div id="header-right" class="header-right">
+        <nav id="main-nav" aria-label="Menu principal" class="main-nav">
+          <ul class="nav-list">
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contatos.html">Contatos</a></li>
+            <li class="has-submenu">
+              <button type="button" class="submenu-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-servicos">
+                Serviços <span aria-hidden="true">▾</span>
+              </button>
+              <ul id="submenu-servicos" class="submenu" aria-label="Submenu de serviços">
+                <li><a href="index.html#servicos-title">Troca de voltagem 220V/127V</a></li>
+                <li><a href="fuga-energia.html">Detecção de Fuga de Energia</a></li>
+                <li><a href="instalador-de-ventilador.html">Instalação de Ventilador de Teto</a></li>
+                <li><a href="chuveiro.html">Instalação de Chuveiro Elétrico</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const headerRight = document.getElementById('header-right');
+    const submenuToggle = document.querySelector('.submenu-toggle');
+    const submenu = document.getElementById('submenu-servicos');
+
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      menuToggle.setAttribute('aria-label', isExpanded ? 'Abrir menu de navegação' : 'Fechar menu de navegação');
+      headerRight.classList.toggle('is-open', !isExpanded);
+    });
+
+    submenuToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isExpanded = submenuToggle.getAttribute('aria-expanded') === 'true';
+      submenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      submenu.classList.toggle('is-open', !isExpanded);
+    });
+
+    submenu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+        headerRight.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.has-submenu')) {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+      }
+      if (!event.target.closest('.site-header')) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        headerRight.classList.remove('is-open');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        headerRight.classList.remove('is-open');
+        menuToggle.focus();
+      }
+    });
+  </script>
+
+  <main id="main-content">
+   
+    <!-- SEÇÃO 1: PRIMEIRA DOBRA (HERO) -->
+    <section aria-labelledby="hero-title" class="section-band section-navy hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Instalação de Chuveiro em Santos</h1>
+          <p class="hero-subtitle">Milton Ramos | Atendimento rápido no Gonzaga, Boqueirão, Ponta da Praia e região.</p>
+          <p class="hero-lead">
+            Diagnóstico técnico preciso e reparos elétricos dentro da norma ABNT NBR 5410, com orçamento
+            transparente antes do serviço.
+          </p>
+          <p class="rating-pill">⭐⭐⭐⭐⭐ 4,8/5 (+125 avaliações reais no Google)</p>
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-whatsapp"
+          >Chamar no WhatsApp</a>
+        </div>
+
+        <figure class="hero-photo-wrap">
+          <img
+            src="assets/img/milton-ramos-eletricista-santos.jpg"
+            alt="foto: Milton Ramos eletricista em Santos SP"
+            class="hero-photo"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: RECONHECIMENTO DO PROBLEMA -->
+    <section aria-labelledby="urgencia-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="urgencia-title">Chuveiro Gelado, Disjuntor Desarmando Ou Cheiro De Queimado?</h2>
+        <p>
+          Quando o chuveiro para de esquentar, começa a gotejar sem parar ou perde pressão, a rotina da
+          casa inteira trava. Pior ainda é lidar com fiação exposta ou conexões mal vedadas: além do
+          desconforto de um banho frio, o risco de curto-circuito e sobrecarga na rede elétrica do
+          apartamento é real. Você não precisa se arriscar mexendo na fiação nem esperar dias por um
+          técnico que não aparece.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: A SOLUÇÃO E ESCOPO -->
+    <section aria-labelledby="manutencao-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="manutencao-title">Instalação, Troca E Reparo De Chuveiros Em Santos‑SP</h2>
+        <p>
+          Atendimento rápido no seu endereço com equipe preparada para resolver desde a substituição
+          simples de um aparelho novo até diagnósticos completos na parte elétrica e hidráulica do
+          banheiro.
+        </p>
+        <p>
+          Atendemos residências, apartamentos e comércios com ferramentas adequadas, vedação precisa e
+          dimensionamento seguro para evitar quedas de disjuntor.
+        </p>
+        <p class="bairros-box">
+          Atendemos 24 horas em toda Santos e região: Gonzaga, Boqueirão, Embaré, Aparecida, Ponta da
+          Praia, José Menino, Pompéia, Campo Grande, Marapé, Macuco, Vila Belmiro, Vila Mathias,
+          Encruzilhada, Centro, Areia Branca, Rádio Clube e demais bairros da cidade.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="servicos-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="servicos-title">O Que Está Incluído No Atendimento</h2>
+
+        <article class="service-item">
+          <figure class="service-media">
+            <img
+              src="assets/img/instalacao-chuveiro-eletrico-eletronico.jpg"
+              alt="Instalação de chuveiro elétrico e eletrônico com vedação e revisão de ligação elétrica"
+              loading="lazy"
+            />
+            <figcaption>Chuveiro elétrico e eletrônico</figcaption>
+          </figure>
+          <div class="service-body">
+            <h3>Instalação De Chuveiro Elétrico E Eletrônico</h3>
+            <p>
+              Fixação na parede, vedação contra vazamentos e ligação elétrica segura com revisão de
+              conectores e disjuntor.
+            </p>
+            <ul>
+              <li>Fixação firme e vedação contra vazamentos</li>
+              <li>Ligação elétrica segura com revisão de conectores e disjuntor</li>
+            </ul>
+            <p>
+              <a href="#contratar-title">Agendar instalação de chuveiro</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="service-item">
+          <figure class="service-media">
+            <img
+              src="assets/img/troca-resistencia-chuveiro.jpg"
+              alt="Troca de resistência queimada de chuveiro para restabelecer o aquecimento"
+              loading="lazy"
+            />
+            <figcaption>Troca de resistência queimada</figcaption>
+          </figure>
+          <div class="service-body">
+            <h3>Troca De Resistência Queimada</h3>
+            <p>
+              Substituição rápida da peça para restaurar o aquecimento imediato sem danificar o
+              aparelho.
+            </p>
+            <ul>
+              <li>Restaura o aquecimento imediato preservando o chuveiro</li>
+            </ul>
+            <p>
+              <a href="#contratar-title">Pedir troca de resistência</a>
+            </p>
+          </div>
+        </article>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: AUTORIDADE E PROVA SOCIAL -->
+    <section aria-labelledby="avaliacoes-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="avaliacoes-title">Autoridade Técnica E Avaliações Em Santos</h2>
+        <p class="rating-summary">⭐⭐⭐⭐⭐ 4,8/5 (+125 avaliações reais no Google)</p>
+        <p>
+          Atendimento técnico com foco em segurança, diagnóstico correto e execução limpa em
+          residências, apartamentos e comércios de Santos.
+        </p>
+
+        <div class="reviews-list">
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/cliente-1.jpg"
+                alt="Foto de perfil de cliente atendido em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Cliente em Santos‑SP</strong>
+                <span>Avaliação verificada • Chuveiro elétrico</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                Atendimento rápido e seguro, resolveu a instalação do chuveiro sem vazamentos e
+                verificou a ligação elétrica com clareza.
+              </p>
+            </blockquote>
+          </article>
+
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/cliente-2.jpg"
+                alt="Foto de perfil de morador de apartamento em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Morador de Apartamento • Santos‑SP</strong>
+                <span>Avaliação verificada • Disjuntor e aquecimento</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                Chegou no horário combinado, trocou a resistência e revisou o circuito para o
+                disjuntor parar de desarmar durante o banho.
+              </p>
+            </blockquote>
+          </article>
+
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/cliente-3.jpg"
+                alt="Foto de perfil de cliente de serviço hidráulico e elétrico em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Cliente Residencial • Santos‑SP</strong>
+                <span>Avaliação verificada • Vazamento e fluxo de água</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                Serviço caprichado, orçamento transparente antes de começar e correção definitiva do
+                gotejamento e da pressão da água.
+              </p>
+            </blockquote>
+          </article>
+        </div>
+
+        <p class="reviews-more">
+          <a
+            href="https://maps.google.com/maps?ll=-23.967179,-46.336418&z=14&t=m&hl=pt-BR&gl=BR&mapclient=embed&cid=6860599356225373346"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver mais avaliações no Google Maps para Eletricista Residencial em Santos"
+          >Ver mais avaliações no Google</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: COMO FUNCIONA (PASSO A PASSO) -->
+    <section aria-labelledby="contratar-title" class="section-band section-white">
+      <div class="container contratar-grid">
+        <div class="contratar-steps">
+          <h2 id="contratar-title">Como Contratar o Eletricista em Santos</h2>
+          <ol>
+            <li>
+              <strong>Contato Rápido:</strong> Envie mensagem pelo WhatsApp com foto ou breve relato
+              do problema elétrico.
+            </li>
+            <li>
+              <strong>Agendamento Ágil:</strong> Combinamos o melhor horário para atendimento no seu
+              bairro em Santos.
+            </li>
+            <li>
+              <strong>Diagnóstico Transparente:</strong> Inspecionamos o circuito com instrumentos de
+              medição e informamos o valor antes de executar.
+            </li>
+            <li>
+              <strong>Execução com Garantia:</strong> Serviço limpo, conforme a norma técnica e com
+              garantia do trabalho realizado.
+            </li>
+          </ol>
+        </div>
+
+        <aside class="service-card" aria-label="Atendimento rápido pelo WhatsApp em Santos">
+          <div class="info-box">
+            <div class="info-header">
+              <div class="logo-badge" aria-hidden="true">E</div>
+              <div class="header-text">
+                <h3>Atendimento Rápido</h3>
+                <p>Eletricista em Santos</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="benefits-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Solicite um orçamento</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Consulte as formas de pagamento</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Agende o seu horário</span>
+            </li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20com%20eletricista%20em%20Santos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta btn-cta--whatsapp whatsapp-btn"
+            aria-label="Chamar Milton Ramos no WhatsApp para orçamento em Santos"
+          >
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Chamar no WhatsApp</span>
+          </a>
+
+          <p class="footer-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            Atendimento direto pelo WhatsApp
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6: QUEBRA DE OBJEÇÕES E FAQ -->
+    <section aria-labelledby="faq-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="faq-title">Dúvidas Frequentes Sobre Instalação E Reparo De Chuveiros</h2>
+
+        <article class="faq-item">
+          <h3>Quanto Custa A Instalação De Chuveiro Em Santos‑SP E Como Funciona A Visita?</h3>
+          <p>
+            Serviços padrão — como instalação de chuveiro elétrico, ducha ou troca de resistência —
+            variam em média de R$ 120 a R$ 300 (com serviços mais complexos, como chuveiro a gás ou
+            pressurização, entre R$ 150 e R$ 450). A visita técnica tem valor fixo informado antes
+            do agendamento (entre R$ 80 e R$ 150) e é 100% abatida do valor final assim que você
+            aprova o orçamento na hora.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>O Serviço Tem Garantia?</h3>
+          <p>
+            Sim. Todos os serviços de instalação, vedação e reparo contam com garantia sobre a mão de
+            obra executada e acompanhamento pós-atendimento. Se houver qualquer gotejamento ou falha na
+            ligação realizada por nossa equipe, retornamos para corrigir sem custo adicional.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Vocês Emitem Nota Fiscal Para Residências E Condomínios?</h3>
+          <p>
+            Sim. Emitimos Nota Fiscal de Serviço para pessoas físicas, síndicos, administradoras e
+            empresas, garantindo total respaldo documental para prestações de contas condominiais ou
+            garantias de fabricantes.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Quais Formas De Pagamento São Aceitas?</h3>
+          <p>
+            Você pode pagar da forma mais prática ao final do atendimento: Pix, cartões de crédito e
+            débito, transferência bancária ou dinheiro.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Quanto Tempo Demora Para Instalar Ou Trocar O Chuveiro?</h3>
+          <p>
+            Em instalações e trocas padrão, o serviço leva entre 40 minutos e 1 hora. Caso o técnico
+            identifique a necessidade de trocar a fiação, substituir o disjuntor ou fazer adaptações
+            hidráulicas, o tempo estimado é informado antes mesmo do início da execução.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7: CTA FINAL E RODAPÉ DE CONFIANÇA -->
+    <section aria-labelledby="chamada-final-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="chamada-final-title">Eletricista em Santos</h2>
+        <p>Problemas elétricos, disjuntores desarmando ou pane na instalação elétrica?</p>
+        <p>Conte com o técnico Milton Ramos!</p>
+        <a
+          href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-secondary"
+        >Pedir orçamento</a>
+
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14583.225611812948!2d-46.3555756128418!3d-23.967285099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce03d66478edbf%3A0x5f35bec3f61644a2!2sEletricista%20Residencial!5e0!3m2!1spt-BR!2sbr!4v1732378686296!5m2!1spt-BR!2sbr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de atendimento Eletricista Residencial em Santos"
+          ></iframe>
+        </div>
+
+        <p class="map-attribution">
+          <a href="https://maps.google.com/maps?ll=-23.967179,-46.336418&z=14&t=m&hl=pt-BR&gl=BR&mapclient=embed&cid=6860599356225373346">Abrir no Maps</a> — Dados cartográficos ©2026 Google |
+          <a href="https://www.google.com/intl/pt-BR_BR/help/terms_maps.html">Termos</a> |
+          <a href="https://www.google.com/maps/@-23.9671787,-46.3364176,14z/data=!10m1!1e1!12b1?source=apiv3&rapsrc=apiv3">Informar erro no mapa</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-heading">MILTON RAMOS ELETRICISTA RESIDENCIAL</p>
+        <p>
+          Atendimento residencial em Santos/SP (Gonzaga, Boqueirão, Ponta da Praia, Embaré,
+          Aparecida, Campo Grande, José Menino, Estuário e Pompeia), com mais de 30 anos de
+          experiência em manutenção e adequação elétrica conforme a NBR 5410.
+        </p>
+      </div>
+
+      <nav aria-label="Menu do rodapé" class="footer-nav">
+        <p class="footer-heading">MENU</p>
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contatos.html">Contatos</a></li>
+          <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <p class="footer-heading">REDES SOCIAIS</p>
+        <div class="social-links">
+          <a
+            href="https://www.facebook.com/eletricista.residencial.em.santos"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Acessar página no Facebook"
+          >
+            Facebook
+          </a>
+          <a
+            href="https://instagram.com/eletricista_em_santos"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Acessar perfil no Instagram"
+          >
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">
+      Eletricista Residencial — Santos/SP © Todos os direitos reservados
+    </p>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness", "Electrician"],
+        "@id": "https://www.eletricistasantos.com/#localbusiness",
+        "name": "Eletricista Residencial em Santos — Milton Ramos",
+        "description": "Atendimento elétrico residencial em Santos/SP com mais de 30 anos de experiência, diagnóstico técnico, troca de voltagem, chuveiros e detecção de fuga de corrente conforme a ABNT NBR 5410.",
+        "telephone": "+55-13-99174-6134",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Floriano Peixoto, 99",
+          "addressLocality": "Santos",
+          "addressRegion": "SP",
+          "postalCode": "11060-301",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -23.9672851,
+          "longitude": -46.3555756
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Santos" },
+          { "@type": "Place", "name": "Gonzaga, Santos, SP" },
+          { "@type": "Place", "name": "Boqueirão, Santos, SP" },
+          { "@type": "Place", "name": "Ponta da Praia, Santos, SP" },
+          { "@type": "Place", "name": "Aparecida, Santos, SP" },
+          { "@type": "Place", "name": "Campo Grande, Santos, SP" },
+          { "@type": "Place", "name": "José Menino, Santos, SP" },
+          { "@type": "Place", "name": "Marapé, Santos, SP" },
+          { "@type": "Place", "name": "Estuário, Santos, SP" },
+          { "@type": "Place", "name": "Pompeia, Santos, SP" }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "125",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "sameAs": [
+          "https://www.facebook.com/eletricista.residencial.em.santos",
+          "https://instagram.com/eletricista_em_santos"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.eletricistasantos.com/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como saber se há fuga de corrente elétrica na residência?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desligue aparelhos, chuveiros e lâmpadas e observe se o medidor continua registrando consumo. Para identificar o ponto exato (umidade em conduítes, tomadas ou equipamentos), é feita medição com alicate amperímetro ou megôhmetro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Por que a fiação do chuveiro esquenta ou derrete?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O aquecimento ou derretimento costuma ocorrer por mau contato nos conectores, uso de cabos com bitola inferior à exigida pela potência do chuveiro ou disjuntor inadequado à instalação conforme a ABNT NBR 5410."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "É possível alterar uma tomada de 220V para 110V/127V sem trocar toda a fiação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Quando a tomada em 220V é alimentada por duas fases, pode-se reconfigurar uma das fases no quadro de disjuntores para obter 127V com segurança, desde que a fiação e os disjuntores comportem o circuito."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Há cobrança de visita técnica ou taxa de avaliação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As condições da visita técnica para o seu bairro em Santos são informadas previamente no WhatsApp antes do deslocamento e abatidas na execução do serviço aprovado, quando aplicável."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais são as formas de pagamento e a garantia do serviço?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aceitamos Pix, cartões de débito e crédito e dinheiro (consulte condições no atendimento) e fornecemos garantia sobre o serviço executado e materiais fornecidos conforme o escopo combinado."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>
+
+

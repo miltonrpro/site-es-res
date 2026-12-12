@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Nós - Eletricista Residencial em Santos</title>
+  <meta name="description" content="Eletricista residencial em Santos com Milton Ramos (+30 anos). Troca de voltagem 220V para 127V, chuveiros, ventiladores e fuga de energia conforme a NBR 5410." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --navy-900: #0b1f3a;
+      --navy-800: #12315c;
+      --accent-amber: #f59e0b;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 16px rgba(11, 31, 58, 0.06);
+      --shadow-md: 0 12px 28px rgba(11, 31, 58, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--navy-800);
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent-amber);
+      color: var(--navy-900);
+      font-weight: 700;
+      padding: 10px 16px;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #e5be54;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      min-height: 68px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+
+    .brand-title {
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title::before {
+      content: "⚡";
+      font-size: 1.15rem;
+    }
+
+    .main-nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-nav a {
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      background: rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+
+    /* Hero */
+    .hero-section {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 64px 20px;
+      border-bottom: 4px solid var(--accent-amber);
+    }
+
+    .hero-copy {
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: #e2e8f0;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fef3c7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Content Layout */
+    .section-main {
+      padding: 48px 0 64px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+      color: var(--navy-900);
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--text-main);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .qual-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qual-list li {
+      padding: 14px 16px;
+      background: var(--bg-page);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--text-main);
+    }
+
+    .cta-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .cta-whatsapp:hover {
+      background: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-banner {
+      margin-top: 24px;
+      background: linear-gradient(120deg, var(--navy-900), var(--navy-800));
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-banner h2 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 1.45rem;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-900);
+      color: #cbd5e1;
+      padding: 48px 20px 28px;
+    }
+
+    .footer-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-grid p {
+      margin-top: 0;
+    }
+
+    .footer-grid strong {
+      color: #ffffff;
+    }
+
+    .footer-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-nav a,
+    .social-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover,
+    .social-links a:hover {
+      color: var(--accent-amber);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      max-width: 1120px;
+      margin: 20px auto 0;
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 860px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#main-nav" class="skip-link">Pular para a navegação</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-title">Eletricista Residencial em Santos</a>
+
+      <nav id="main-nav" aria-label="Menu principal" class="main-nav">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+          <li><a href="contatos.html">Contatos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section aria-labelledby="hero-title" class="hero-section">
+      <div class="container hero-copy">
+        <span class="hero-badge">Trajetória Técnica • ABNT NBR 5410</span>
+        <h1 id="hero-title">Sobre Nós</h1>
+        <p class="hero-subtitle"><strong>Milton Ramos</strong> | Mais de 30 anos de experiência na área elétrica e de instalações residenciais em Santos – SP.</p>
+        <div class="rating-pill">
+          <span>⭐⭐⭐⭐⭐</span>
+          <span>4,8/5.0 (+125 avaliações reais no Google Maps)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-main">
+      <div class="container">
+        <div class="story-grid">
+          <article aria-labelledby="sobre-milton-title" class="card">
+            <h2 id="sobre-milton-title">Sobre Milton Ramos</h2>
+            <p>
+              <strong>Milton Ramos</strong> é um empreendedor, produtor digital e escritor com mais de 30 anos de experiência na área elétrica e de instalações de eletrônicos em Santos – SP.
+            </p>
+            <p>
+              Formado pela <strong>Escola Politécnica Treinasse</strong>, Milton construiu ao longo da carreira projetos que unem a experiência prática em instalações residenciais e a produção de conteúdo especializado na web.
+            </p>
+            <p>
+              Reconhecido pela qualidade de seus serviços e pelo atendimento de confiança, acumula mais de <strong>125 avaliações 4.8/5.0 estrelas no Google Maps</strong>, o que comprova sua dedicação à excelência técnica e à satisfação de seus clientes.
+            </p>
+          </article>
+
+          <aside aria-labelledby="formacao-title" class="card">
+            <h2 id="formacao-title">Formação e Qualificações</h2>
+            <ul class="qual-list">
+              <li><strong>Formação Técnica:</strong> Formação pela Escola Politécnica Treinasse.</li>
+              <li><strong>Especialização:</strong> Instalações elétricas residenciais, adequação de circuitos, manutenção preventiva e instalação de equipamentos eletrônicos.</li>
+              <li><strong>Normas Técnicas:</strong> Atendimento rigoroso seguindo as diretrizes de segurança da <strong>ABNT NBR 5410</strong> (Instalações Elétricas de Baixa Tensão).</li>
+            </ul>
+          </aside>
+        </div>
+
+        <section aria-labelledby="chamada-final-title" class="cta-banner">
+          <div>
+            <h2 id="chamada-final-title">Precisa de um Eletricista de Confiança em Santos?</h2>
+            <p>Entre em contato para solicitar um orçamento transparente ou agendar uma visita técnica na sua residência.</p>
+          </div>
+          <a href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="cta-whatsapp">Pedir orçamento no WhatsApp</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p><strong>MILTON RAMOS ELETRICISTA RESIDENCIAL</strong></p>
+        <p>
+          Atendimento residencial em Santos/SP (Gonzaga, Boqueirão, Ponta da Praia, Embaré,
+          Aparecida, Campo Grande e região), com mais de 30 anos de experiência em manutenção e
+          adequação elétrica.
+        </p>
+      </div>
+
+      <nav aria-label="Menu do rodapé" class="footer-nav">
+        <p><strong>MENU</strong></p>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contatos.html">Contatos</a></li>
+          <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <p><strong>REDES SOCIAIS:</strong></p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/eletricista.residencial.em.santos" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+          <a href="https://instagram.com/eletricista_em_santos" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">Eletricista Residencial — Santos/SP © Todos os direitos reservados</p>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "@id": "https://eletricistaemsantos.pages.dev/sobre#localbusiness",
+    "name": "Eletricista Residencial em Santos — Milton Ramos",
+    "description": "Eletricista residencial em Santos com Milton Ramos. Troca de voltagem 220V para 127V, chuveiros, ventiladores, manutenção preventiva e adequação elétrica conforme a ABNT NBR 5410.",
+    "url": "https://eletricistaemsantos.pages.dev/sobre",
+    "telephone": "+55-13-99174-6134",
+    "founder": {
+      "@type": "Person",
+      "name": "Milton Ramos",
+      "jobTitle": "Eletricista Residencial",
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Escola Politécnica Treinasse"
+      }
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Floriano Peixoto, 99",
+      "addressLocality": "Santos",
+      "addressRegion": "SP",
+      "postalCode": "11060-301",
+      "addressCountry": "BR"
+    },
+    "areaServed": [
+      { "@type": "Place", "name": "Gonzaga, Santos - SP" },
+      { "@type": "Place", "name": "Boqueirão, Santos - SP" },
+      { "@type": "Place", "name": "Ponta da Praia, Santos - SP" },
+      { "@type": "Place", "name": "Embaré, Santos - SP" },
+      { "@type": "Place", "name": "Aparecida, Santos - SP" },
+      { "@type": "Place", "name": "Campo Grande, Santos - SP" }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/eletricista.residencial.em.santos",
+      "https://instagram.com/eletricista_em_santos"
+    ]
+  }
+  </script>
+</body>
+</html>

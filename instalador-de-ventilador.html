@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instalador de Ventilador de Teto em Santos - Eletricista Residencial</title>
+<meta name="description" content="Instalador de ventilador de teto em Santos com Milton Ramos (+30 anos). Montagem, controle remoto, balanceamento e reparos no Gonzaga, Boqueirão e região." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="page-service">
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#main-nav" class="skip-link">Pular para a navegação</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-title">Eletricista Residencial em Santos</a>
+      <button type="button" class="menu-toggle" aria-controls="header-right" aria-expanded="false" aria-label="Abrir menu de navegação">☰</button>
+      <div id="header-right" class="header-right">
+        <nav id="main-nav" aria-label="Menu principal" class="main-nav">
+          <ul class="nav-list">
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contatos.html">Contatos</a></li>
+            <li class="has-submenu">
+              <button type="button" class="submenu-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-servicos">
+                Serviços <span aria-hidden="true">▾</span>
+              </button>
+              <ul id="submenu-servicos" class="submenu" aria-label="Submenu de serviços">
+                <li><a href="index.html#servicos-title">Troca de voltagem 220V/127V</a></li>
+                <li><a href="fuga-energia.html">Detecção de Fuga de Energia</a></li>
+                <li><a href="instalador-de-ventilador.html">Instalação de Ventilador de Teto</a></li>
+                <li><a href="chuveiro.html">Instalação de Chuveiro Elétrico</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const headerRight = document.getElementById('header-right');
+    const submenuToggle = document.querySelector('.submenu-toggle');
+    const submenu = document.getElementById('submenu-servicos');
+
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      menuToggle.setAttribute('aria-label', isExpanded ? 'Abrir menu de navegação' : 'Fechar menu de navegação');
+      headerRight.classList.toggle('is-open', !isExpanded);
+    });
+
+    submenuToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isExpanded = submenuToggle.getAttribute('aria-expanded') === 'true';
+      submenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      submenu.classList.toggle('is-open', !isExpanded);
+    });
+
+    submenu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+        headerRight.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.has-submenu')) {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+      }
+      if (!event.target.closest('.site-header')) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        headerRight.classList.remove('is-open');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        headerRight.classList.remove('is-open');
+        menuToggle.focus();
+      }
+    });
+  </script>
+
+
+  <main id="main-content">
+    <!-- SEÇÃO 1: PRIMEIRA DOBRA (HERO) -->
+    <section aria-labelledby="hero-title" class="section-band section-navy hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+      <h1 id="hero-title">Instalador de Ventilador de Teto em Santos</h1>
+<p class="hero-subtitle">Milton Ramos | Atendimento rápido no Gonzaga, Boqueirão, Embaré e Ponta da Praia.</p>
+         <p class="rating-pill">⭐⭐⭐⭐⭐ 4,8/5 (+125 avaliações reais no Google)</p>
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-whatsapp"
+          >Chamar no WhatsApp</a>
+        </div>
+
+        <figure class="hero-photo-wrap">
+          <img
+            src="assets/img/milton-ramos-eletricista-santos.jpg"
+            alt="foto: Milton Ramos eletricista em Santos SP"
+            class="hero-photo"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: RECONHECIMENTO DO PROBLEMA -->
+    <section aria-labelledby="ventilador-novo-title" class="section-band section-white">
+      <div class="container">
+      <h2 id="ventilador-novo-title">Comprou Seu Ventilador de Teto Novo?</h2>
+      <p>
+          Está <em>parado na caixa</em> porque a fiação do teto não bate com o receptor do controle remoto?</p>
+      <p>
+        A gente entende a frustração. Muitas vezes, o aparelho antigo começa a fazer um barulho irritante, trepidar ou até esquentar o interruptor de parede, e na hora de trocar por um modelo moderno com controle remoto, você descobre que não é só "ligar dois fios". Lidar com <strong>receptores que não cabem na canopla</strong>, <strong>controles que não sincronizam</strong> com o motor ou <strong>tetos rebaixados</strong> que exigem reforço na fixação transforma o desejo de refrescar a casa em dor de cabeça — e risco de curto-circuito se for feito no improviso.
+      </p>
+    </div></section>
+
+    <!-- SEÇÃO 3: A SOLUÇÃO E ESCOPO -->
+    <section aria-labelledby="manutencao-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="manutencao-title">Serviços Especializado em Instalação de Ventilador de Teto</h2>
+      <p>
+        Com mais de 30 anos de experiência em instalação elétrica, sou <strong>especializado</strong> na instalação de ventiladores de teto dos fabricantes <strong>Aliseu, Arno, Britânia, Hunter Fan, Mondial, Spirit, Ventisol, Venti-Delta, Treviso e Tron.</strong>
+      </p>
+      <figure class="service-media">
+        <img src="assets/img/ventilador-de-teto-gonzaga-santos.jpg" alt="Ventilador de teto Plafon Air Opus em Santos" />
+        <figcaption>Ventilador de teto Plafon Air Opus</figcaption>
+      </figure>
+
+      <h3>O que está incluído no nosso atendimento:</h3>
+      <ul>
+        <li><strong>Conferência do ponto e circuito:</strong> Teste de tensão, avaliação da capacidade da fiação existente e verificação da estrutura de fixação (laje, gesso ou madeira).</li>
+        <li><strong>Montagem e instalação do receptor:</strong> Acomodação segura do módulo receptor na base, conexão isolada dos condutores e montagem completa das pás e luminária.</li>
+        <li><strong>Pareamento e balanceamento:</strong> Configuração e teste de todas as funções do controle remoto, além do ajuste fino para eliminar ruídos e oscilações durante a rotação máxima.</li>
+        <li><strong>Orientação e limpeza:</strong> Explicação prática de uso das funções e recolhimento dos resíduos gerados na furação ou montagem.</li>
+      </ul>
+
+      <p>
+        (<em>Observação:</em> Caso o ponto elétrico precise de passagem de novos cabos, troca de disjuntor ou instalações acima de 3 metros de altura, apresentamos o escopo adicional antes de iniciar qualquer etapa).
+      </p>
+      <p>
+        <strong>Área de Cobertura em Santos:</strong> Realizamos visitas técnicas agendadas em bairros como <strong>Boqueirão, Aparecida, Gonzaga, Ponta da Praia, Embaré, Campo Grande, Vila Mathias, Marapé, Pompeia e José Menino</strong>.
+      </p>
+    </div></section>
+
+    <!-- Manutenção -->
+    <section aria-labelledby="servicos-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="servicos-title">Serviço de Manutenção de Ventilador de Teto</h2>
+        <article class="service-item">
+          <figure class="service-media">
+       <img 
+            src="assets/img/eletricista-reparo-ventilador.jpg" 
+            alt="Instalador de ventilador de teto em Santos"  loading="lazy"
+           />
+        <figcaption>Manutenção de Ventilador de Teto</figcaption>
+      </figure>
+     
+      <p>Realizamos <strong>serviços de manutenção em ventilador de teto.</strong></p>
+      <p>Uma manutenção bem feita pode garantir que seu ventilador volte a funcionar corretamente e prolonga a vida útil do aparelho.</p>
+      <p>Estamos comprometidos com <strong>serviço de qualidade, preços justos e bom atendimento.</strong></p>
+    </section>
+
+    <!-- Diferenciais -->
+    <section aria-labelledby="por-que-contratar-title" class="section-band section-navy"><div class="container">
+      <h2 id="por-que-contratar-title">Por que Contratar o Eletricista Milton Ramos?</h2>
+      <p>Quando o calor aperta em Santos, o que você precisa é de um técnico pontual, que faça o diagnóstico certo logo de cara e cuide do seu imóvel com capricho.</p>
+      <ul>
+        <li><strong>+30 anos de experiência em Santos:</strong> Vivência real em casas e apartamentos da cidade, incluindo desafios típicos como fiação antiga, espaços reduzidos e maresia.</li>
+        <li><strong>Diagnóstico transparente:</strong> Avaliação técnica antes de executar o serviço, explicando o que está acontecendo e informando o valor antes de começar.</li>
+        <li><strong>Medição com instrumentos profissionais:</strong> Verificação de corrente, isolamento e condições elétricas para reduzir riscos de curto-circuito e falhas recorrentes.</li>
+      </ul>
+      <figure class="service-media"><img src="assets/img/eletricista-ventilador-de-teto.jpg" alt="Eletricista Milton fazendo manutenção de ventilador de teto" /></figure>
+    </div></section>
+
+    
+ <!-- SEÇÃO 4: AUTORIDADE E PROVA SOCIAL -->
+    <section aria-labelledby="avaliacoes-title" class="section-band section-white"><div class="container">
+      <h2 id="avaliacoes-title">Avaliação de Nossos Clientes em Santos</h2>
+      <p>Nosso <strong>histórico de mais de 30 anos</strong> em Santos e a <strong>nota 4,8/5 no Google</strong> refletem atendimentos limpos, pontuais e com explicação clara do problema antes de executar qualquer troca.</p>
+      <ul>
+        <li>
+          <blockquote>"Chegou no horário agendado, montou o ventilador de teto e deixou tudo funcionando. Ótimo atendimento!" — <em>Cliente atendido no Boqueirão, Santos</em></blockquote>
+        </li>
+        <li>
+          <blockquote>"Precisava o kit controle remoto do ventilador de teto. Serviço limpo, rápido e com orçamento honesto." — <em>Cliente atendido no Marapé, Santos</em></blockquote>
+        </li>
+      </ul>
+    </div></section>
+
+    <!-- SEÇÃO 5: COMO FUNCIONA (PASSO A PASSO) -->
+    <section aria-labelledby="como-contratar-title" class="section-band section-navy"><div class="container">
+      <h2 id="como-contratar-title">Como Contratar o Instalador de Ventilador de Teto:</h2>
+      <ol>
+        <li><strong>Contato Rápido:</strong> Clique no botão do WhatsApp e envie uma foto do ventilador, da chave/controle ou um breve relato do defeito.</li>
+        <li><strong>Diagnóstico Transparente:</strong> Avaliamos a forma de instalação ou o defeito com critérios técnicos e passamos o orçamento claro antes da execução.</li>
+        <li><strong>Agendamento Ágil:</strong> Combinamos o melhor dia e horário para atendimento em Santos, conforme a disponibilidade e o bairro.</li>
+        <li><strong>Execução com Garantia:</strong> Serviço limpo, dentro das normas de segurança e com garantia de funcionamento.</li>
+      </ol>
+
+      <aside class="service-card" aria-label="Atendimento rápido pelo WhatsApp em Santos">
+          <div class="info-box">
+            <div class="info-header">
+              <div class="logo-badge" aria-hidden="true">E</div>
+              <div class="header-text">
+                <h3>Atendimento Rápido</h3>
+                <p>Eletricista em Santos</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="benefits-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Solicite um orçamento</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Consulte as formas de pagamento</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Agende o seu horário</span>
+            </li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20com%20eletricista%20em%20Santos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta btn-cta--whatsapp whatsapp-btn"
+            aria-label="Chamar Milton Ramos no WhatsApp para orçamento em Santos"
+          >
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Chamar no WhatsApp</span>
+          </a>
+
+          <p class="footer-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            Atendimento direto pelo WhatsApp
+          </p>
+        </aside>
+      </div>
+    </div></section>
+
+    <!-- SEÇÃO 6: QUEBRA DE OBJEÇÕES E FAQ -->
+    <section aria-labelledby="faq-title" class="section-band section-white">
+      <div class="container">
+      <h2 id="faq-title">Perguntas Frequentes Sobre Ventilador de Teto</h2>
+
+      <article class="faq-item">
+        <h3><em>1. O orçamento pode ser feito por foto ou exige visita técnica?</em></h3>
+        <p>Para agilizar seu atendimento, fazemos uma triagem inicial e enviamos uma estimativa de valor pelo WhatsApp se você nos mandar uma foto do ponto no teto e o modelo do ventilador. Caso a instalação exija adequação na fiação ou reforço na fixação, confirmamos o escopo exato e o valor final no local antes de iniciar o serviço.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3><em>2. O valor da mão de obra já inclui os materiais?</em></h3>
+        <p>Os orçamentos padrão referem-se à mão de obra especializada e às ferramentas necessárias para a montagem. Peças específicas (como suportes reforçados, buchas para drywall ou cabos extras) são listadas separadamente caso o seu ponto precise de adequação, garantindo que você pague apenas pelo que realmente for usado.</p>
+      </article>
+
+     <article class="faq-item">
+        <h3><em>3. Vocês oferecem garantia e emitem Nota Fiscal?</em></h3>
+        <p>Sim. Todos os serviços executados contam com garantia formal de 3 meses sobre a mão de obra e a instalação elétrica realizada, além da emissão de Nota Fiscal (quando aplicável). Se surgir qualquer falha relacionada à montagem, retornamos para ajustar sem custo adicional.</p>
+      </article>
+
+     <article class="faq-item">
+        <h3><em>4. Quais são as formas de pagamento e quando eu pago?</em></h3>
+        <p>Você só realiza o pagamento após o ventilador estar instalado, testado na sua frente e aprovado. Aceitamos Pix, transferência bancária e cartões de débito ou crédito.</p>
+      </article>
+
+      <article class="faq-item">
+       <h3><em>5. Vocês atendem em condomínios com regras rígidas de horário?</em></h3>
+        <p>Sim. Estamos habituados à rotina dos prédios de Santos. Programamos a execução rigorosamente dentro da janela de horário permitida pelo seu condomínio.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3><em>6. Qual o prazo de garantia da instalação ou reparo?</em></h3>
+        <p>Todos os serviços executados contam com garantia padrão de 3 meses.</p>
+      </article>
+    </div></section>
+
+    <!-- SEÇÃO 7: CTA FINAL E RODAPÉ DE CONFIANÇA -->
+    <section aria-labelledby="chamada-final-title" class="section-band section-navy">
+      <div class="container">
+      <h2 id="chamada-final-title">Entre em Contato Conosco</h2>
+      <p>Precisa instalar um ventilador novo ou resolver um defeito no seu aparelho em Santos? Fale direto com o profissional e agende seu atendimento.</p>
+      <div>
+        <a
+          href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-secondary"
+        >Pedir orçamento</a>
+       
+ <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14583.225611812948!2d-46.3555756128418!3d-23.967285099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce03d66478edbf%3A0x5f35bec3f61644a2!2sEletricista%20Residencial!5e0!3m2!1spt-BR!2sbr!4v1732378686296!5m2!1spt-BR!2sbr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de atendimento Eletricista Residencial em Santos"
+          ></iframe>
+        </div>
+
+        <p class="map-attribution">
+          <a href="https://maps.google.com/maps?ll=-23.967179,-46.336418&z=14&t=m&hl=pt-BR&gl=BR&mapclient=embed&cid=6860599356225373346">Abrir no Maps</a> — Dados cartográficos ©2026 Google |
+          <a href="https://www.google.com/intl/pt-BR_BR/help/terms_maps.html">Termos</a> |
+          <a href="https://www.google.com/maps/@-23.9671787,-46.3364176,14z/data=!10m1!1e1!12b1?source=apiv3&rapsrc=apiv3">Informar erro no mapa</a>
+        </p>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-heading">MILTON RAMOS ELETRICISTA RESIDENCIAL</p>
+        <p>
+          Atendimento residencial em Santos/SP (Gonzaga, Boqueirão, Ponta da Praia, Embaré,
+          Aparecida, Campo Grande, José Menino, Estuário e Pompeia), com mais de 30 anos de
+          experiência em manutenção e adequação elétrica conforme a NBR 5410.
+        </p>
+      </div>
+
+      <nav aria-label="Menu do rodapé" class="footer-nav">
+        <p class="footer-heading">MENU</p>
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contatos.html">Contatos</a></li>
+          <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <p class="footer-heading">REDES SOCIAIS</p>
+        <div class="social-links">
+          <a
+            href="https://www.facebook.com/eletricista.residencial.em.santos"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Acessar página no Facebook"
+          >
+            Facebook
+          </a>
+          <a
+            href="https://instagram.com/eletricista_em_santos"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Acessar perfil no Instagram"
+          >
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">
+      Eletricista Residencial — Santos/SP © Todos os direitos reservados
+    </p>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness", "Electrician"],
+        "@id": "https://www.eletricistasantos.com/#localbusiness",
+        "name": "Eletricista Residencial em Santos — Milton Ramos",
+        "description": "Atendimento elétrico residencial em Santos/SP com mais de 30 anos de experiência, diagnóstico técnico, troca de voltagem, chuveiros e detecção de fuga de corrente conforme a ABNT NBR 5410.",
+        "telephone": "+55-13-99174-6134",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Floriano Peixoto, 99",
+          "addressLocality": "Santos",
+          "addressRegion": "SP",
+          "postalCode": "11060-301",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -23.9672851,
+          "longitude": -46.3555756
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Santos" },
+          { "@type": "Place", "name": "Gonzaga, Santos, SP" },
+          { "@type": "Place", "name": "Boqueirão, Santos, SP" },
+          { "@type": "Place", "name": "Ponta da Praia, Santos, SP" },
+          { "@type": "Place", "name": "Aparecida, Santos, SP" },
+          { "@type": "Place", "name": "Campo Grande, Santos, SP" },
+          { "@type": "Place", "name": "José Menino, Santos, SP" },
+          { "@type": "Place", "name": "Marapé, Santos, SP" },
+          { "@type": "Place", "name": "Estuário, Santos, SP" },
+          { "@type": "Place", "name": "Pompeia, Santos, SP" }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "125",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "sameAs": [
+          "https://www.facebook.com/eletricista.residencial.em.santos",
+          "https://instagram.com/eletricista_em_santos"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.eletricistasantos.com/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como saber se há fuga de corrente elétrica na residência?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desligue aparelhos, chuveiros e lâmpadas e observe se o medidor continua registrando consumo. Para identificar o ponto exato (umidade em conduítes, tomadas ou equipamentos), é feita medição com alicate amperímetro ou megôhmetro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Por que a fiação do chuveiro esquenta ou derrete?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O aquecimento ou derretimento costuma ocorrer por mau contato nos conectores, uso de cabos com bitola inferior à exigida pela potência do chuveiro ou disjuntor inadequado à instalação conforme a ABNT NBR 5410."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "É possível alterar uma tomada de 220V para 110V/127V sem trocar toda a fiação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Quando a tomada em 220V é alimentada por duas fases, pode-se reconfigurar uma das fases no quadro de disjuntores para obter 127V com segurança, desde que a fiação e os disjuntores comportem o circuito."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Há cobrança de visita técnica ou taxa de avaliação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As condições da visita técnica para o seu bairro em Santos são informadas previamente no WhatsApp antes do deslocamento e abatidas na execução do serviço aprovado, quando aplicável."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais são as formas de pagamento e a garantia do serviço?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aceitamos Pix, cartões de débito e crédito e dinheiro (consulte condições no atendimento) e fornecemos garantia sobre o serviço executado e materiais fornecidos conforme o escopo combinado."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>
+

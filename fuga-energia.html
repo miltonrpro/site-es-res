@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detecção de Fuga de Energia em Santos - Eletricista Residencial</title>
+<meta name="description" content="Detecção de fuga de energia em Santos com Milton Ramos (+30 anos). Conta de luz alta, choques ou disjuntor desarmando? Diagnóstico técnico na NBR 5410." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="page-service">
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#main-nav" class="skip-link">Pular para a navegação</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-title">Eletricista Residencial em Santos</a>
+      <button type="button" class="menu-toggle" aria-controls="header-right" aria-expanded="false" aria-label="Abrir menu de navegação">☰</button>
+      <div id="header-right" class="header-right">
+        <nav id="main-nav" aria-label="Menu principal" class="main-nav">
+          <ul class="nav-list">
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contatos.html">Contatos</a></li>
+            <li class="has-submenu">
+              <button type="button" class="submenu-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-servicos">
+                Serviços <span aria-hidden="true">▾</span>
+              </button>
+              <ul id="submenu-servicos" class="submenu" aria-label="Submenu de serviços">
+                <li><a href="index.html#servicos-title">Troca de voltagem 220V/127V</a></li>
+                <li><a href="fuga-energia.html">Detecção de Fuga de Energia</a></li>
+                <li><a href="instalador-de-ventilador.html">Instalação de Ventilador de Teto</a></li>
+                <li><a href="chuveiro.html">Instalação de Chuveiro Elétrico</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const headerRight = document.getElementById('header-right');
+    const submenuToggle = document.querySelector('.submenu-toggle');
+    const submenu = document.getElementById('submenu-servicos');
+
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      menuToggle.setAttribute('aria-label', isExpanded ? 'Abrir menu de navegação' : 'Fechar menu de navegação');
+      headerRight.classList.toggle('is-open', !isExpanded);
+    });
+
+    submenuToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isExpanded = submenuToggle.getAttribute('aria-expanded') === 'true';
+      submenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      submenu.classList.toggle('is-open', !isExpanded);
+    });
+
+    submenu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+        headerRight.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.has-submenu')) {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+      }
+      if (!event.target.closest('.site-header')) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        headerRight.classList.remove('is-open');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        submenuToggle.setAttribute('aria-expanded', 'false');
+        submenu.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        headerRight.classList.remove('is-open');
+        menuToggle.focus();
+      }
+    });
+  </script>
+
+  <main id="main-content">
+
+    <!-- SEÇÃO 1: PRIMEIRA DOBRA (HERO) -->
+    <section aria-labelledby="hero-title" class="section-band section-navy hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+      <h1 id="hero-title">Eletricista em Santos para Detectar Fuga de Energia</h1>
+      <p>Atendimento rápido com <strong>Milton Ramos</strong> no Gonzaga e toda Santos. Diagnóstico preciso com equipamentos profissionais dentro da <strong>NBR 5410.</strong></p>
+      <p class="rating-pill">⭐⭐⭐⭐⭐ <strong>4,8/5</strong> (+125 avaliações reais no Google)</p>
+      <a href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="cta-whatsapp">Chamar no WhatsApp</a>
+      </div>
+        <figure class="hero-photo-wrap">
+          <img src="assets/img/milton-ramos-eletricista-santos.jpg" alt="Milton Ramos eletricista em Santos SP" class="hero-photo" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: RECONHECIMENTO DO PROBLEMA -->
+    <section aria-labelledby="conta-luz-title" class="section-band section-white"><div class="container">
+      <h2 id="conta-luz-title">Sua Conta de Luz Subiu Sem Explicação?</h2>
+      <p>
+        Esses são os sinais clássicos de <strong>fuga de corrente</strong> na instalação elétrica. Em Santos, o ar salino, a umidade constante e conexões antigas ou oxidadas aumentam o risco de perda de isolamento em quadros de distribuição, chuveiros, torneiras elétricas e conduítes embutidos.
+      </p>
+      <p>
+        Além de fazer você <strong>pagar por uma energia que está sendo desperdiçada</strong> nas paredes ou no aterramento, o problema traz risco real de choques em aparelhos/chuveiros, superaquecimento dos fios e desarme frequente de disjuntores ou dispositivo DR.
+      </p>
+    </div></section>
+
+    <!-- Conceito de Visita Técnica -->
+    <section aria-labelledby="oque-e-visita-title" class="section-band section-navy"><div class="container">
+      <h2 id="oque-e-visita-title">O Que é uma Visita Técnica de Eletricista?</h2>
+      <p>
+        Na prática, a visita técnica de diagnóstico não é um "chute" nem uma troca de peças às cegas. É uma <strong>investigação metódica</strong> feita diretamente na sua residência ou apartamento em Santos <strong>para localizar o ponto exato onde ocorre a perda de isolamento ou a derivação de corrente</strong>.
+      </p>
+      <p>
+        Durante o atendimento, o técnico <strong>avalia o quadro de distribuição (QDC)</strong>, <strong>testa circuitos por etapa</strong>, <strong>identifica emendas frouxas ou oxidadas</strong> pela maresia e aponta com clareza se o problema está em um eletrodoméstico específico, no chuveiro ou na fiação do imóvel — sempre apresentando o diagnóstico e o orçamento antes de executar qualquer correção.
+      </p>
+    </div></section>
+
+    <!-- Etapas da Visita Técnica e Tabela de Sintomas -->
+    <section aria-labelledby="oque-e-feito-visita-title" class="section-band section-white"><div class="container">
+      <h2 id="oque-e-feito-visita-title">O Que é Feito Durante uma Visita Técnica?</h2>
+      <p>Durante a visita técnica em Santos, o atendimento segue uma verificação objetiva dos pontos mais críticos da instalação:</p>
+      <ul>
+        <li><strong>Inspeção do Quadro de Distribuição (QDC):</strong> Verificação de disjuntores, barramentos, aquecimento, sinais de oxidação e testes de funcionamento de dispositivos DR.</li>
+        <li><strong>Rastreamento por circuito:</strong> Isolamento e medição circuito a circuito para separar falhas de rede fixa de problemas em equipamentos plugados nas tomadas.</li>
+        <li><strong>Análise de pontos úmidos e críticos:</strong> Revisão de chuveiros, aquecedores, áreas de serviço, cozinhas e pontos expostos à umidade e à maresia.</li>
+        <li><strong>Verificação de aterramento e cabos:</strong> Checagem de integridade de condutores, emendas e condições de aterramento conforme a <strong>NBR 5410</strong> e a <strong>NR 10</strong>.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table class="content-table">
+        <thead>
+          <tr>
+            <th>SINTOMA COMUM EM SANTOS</th>
+            <th>O QUE COSTUMA INDICAR</th>
+            <th>AÇÃO TÉCNICA RECOMENDADA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Conta de luz alta sem aumento de consumo</strong></td>
+            <td>Fuga contínua para terra/estrutura ou equipamento com falha de isolamento</td>
+            <td>Medição de corrente de fuga e teste de isolamento por circuito</td>
+          </tr>
+          <tr>
+            <td><strong>Choque ao encostar em chuveiro, pia ou geladeira</strong></td>
+            <td>Falha de isolamento, aterramento deficiente ou ausência/falha de DR</td>
+            <td>Teste de tensão/fuga, revisão de aterramento e instalação de DR</td>
+          </tr>
+          <tr>
+            <td><strong>Disjuntor ou DR desarmando sozinho</strong></td>
+            <td>Sobrecarga, curto-circuito localizado ou fuga de corrente à terra</td>
+            <td>Diagnóstico seletivo no QDC e correção do ponto afetado</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div></section>
+
+    <!-- SEÇÃO 3: A SOLUÇÃO E ESCOPO -->
+    <section aria-labelledby="como-resolvemos-title" class="section-band section-navy"><div class="container">
+      <h2 id="como-resolvemos-title">Como Resolvemos a Fuga de Energia na Sua Residência</h2>
+      <p>Realizamos o rastreamento técnico da instalação para localizar a origem da fuga de corrente com precisão, evitando quebra-quebra desnecessário e trocas aleatórias de peças:</p>
+      <figure>
+        <figure class="service-media"><img src="assets/img/eletricista-quadro-disjuntores.jpg" alt="Milton examinando quadro de disjuntores em Santos" loading="lazy" /></figure>
+        <figcaption>É necessária estar dentro das normas da NBR 5410</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Diagnóstico orientado por medição:</strong> Testes e medições circuito por circuito no quadro de distribuição para isolar o trecho ou aparelho com falha.</li>
+        <li><strong>Foco nos pontos críticos do litoral:</strong> Atenção especial a bornes oxidados, emendas comprometidas, chuveiros, tomadas e circuitos sujeitos à umidade de Santos.</li>
+        <li><strong>Correção dentro das normas:</strong> Substituição de componentes danificados, readequação de conexões e testes de segurança alinhados à <strong>NBR 5410 e NR 10.</strong></li>
+        <li><strong>Área de cobertura em Santos:</strong> Atendimento residencial no <strong>Gonzaga, Boqueirão, Ponta da Praia, Embaré, Aparecida, Campo Grande, Pompeia, José Menino, Marapé, Vila Mathias</strong> e demais bairros de Santos/SP.</li>
+      </ul>
+    </div></section>
+
+<!-- Responsável Técnico -->
+    <section aria-labelledby="responsavel-tecnico-title" class="section-band section-white"><div class="container">
+      <h2 id="responsavel-tecnico-title">Quem Será o Responsável Técnico pelo Atendimento?</h2>
+      <p>
+        Aqui você fala e é atendido diretamente por <strong>Milton Ramos</strong>, eletricista com <strong>mais de 30 anos de experiência</strong> em instalações e manutenções elétricas residenciais em Santos e na Baixada Santista — sem repasse para equipes terceirizadas sem critério.
+      </p>
+      <p>
+        Formado pela <strong>Escola Politécnica Treinasse</strong>, Milton combina base técnica nas <strong>normas ABNT NBR 5410, NBR 5419</strong> e <strong>NR 10</strong> com a vivência prática de milhares de atendimentos em casas e apartamentos do litoral paulista, onde a maresia, prédios antigos e reformas sucessivas exigem atenção redobrada aos detalhes.
+      </p>
+      <figure class="service-media"><img src="assets/img/eletricista-chuveito.jpg" alt="Eletricista Milton atuando em serviço em Santos" loading="lazy" /></figure>
+      <a href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
+    </div></section>
+
+
+ <!-- SEÇÃO 4: AUTORIDADE E PROVA SOCIAL -->
+    <section aria-labelledby="avaliacoes-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="avaliacoes-title">Avaliação de Nossos Clientes em Santos</h2>
+        <p class="rating-summary">⭐⭐⭐⭐⭐ 4,8/5 no Google</p>
+        <p>
+          Nosso <em>histórico de mais de 30 anos</em> em Santos e a <em>nota 4,8/5 no Google</em>
+          refletem atendimentos limpos, pontuais e com explicação clara do problema antes de executar
+          qualquer troca.
+        </p>
+
+        <div class="reviews-list">
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/mariana-s.jpeg"
+                alt="Foto de perfil de Mariana S., cliente atendida no Gonzaga em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Mariana S.</strong>
+                <span>Gonzaga, Santos</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                "Excelente profissional. Identificou rapidamente o problema que fazia o disjuntor
+                desarmar e resolveu tudo com muita organização."
+              </p>
+            </blockquote>
+          </article>
+
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/carlos-r.jpeg"
+                alt="Foto de perfil de Carlos R., cliente atendido na Ponta da Praia em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Carlos R.</strong>
+                <span>Ponta da Praia, Santos</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                "Fiz a conversão das tomadas do meu apartamento novo de 220v para 110v. Serviço
+                limpo, dentro do prazo e muito técnico."
+              </p>
+            </blockquote>
+          </article>
+
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/caroline-e.jpeg"
+                alt="Foto de perfil de Caroline Espindola, cliente atendida no Embaré em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Caroline Espindola</strong>
+                <span>Embaré, Santos</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                "Ótimo profissional, instalou meu ventilador de teto, recomendo!!!"
+              </p>
+            </blockquote>
+          </article>
+        </div>
+
+        <p class="reviews-more">
+          Consulte mais avaliações no Perfil do Google ou fale direto pelo
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20com%20eletricista%20em%20Santos."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar com eletricista em Santos pelo WhatsApp"
+          >WhatsApp</a>.
+        </p>
+      </div>
+    </section>
+
+
+
+    <!-- SEÇÃO 5: COMO FUNCIONA (PASSO A PASSO) -->
+    <section aria-labelledby="contratar-title" class="section-band section-white">
+      <div class="container contratar-grid">
+        <div class="contratar-steps">
+          <h2 id="contratar-title">Como Contratar o Eletricista em Santos</h2>
+          <ol>
+            <li>
+              <strong>Contato Rápido:</strong> Envie mensagem pelo WhatsApp com foto ou breve relato
+              do problema elétrico.
+            </li>
+            <li>
+              <strong>Agendamento Ágil:</strong> Combinamos o melhor horário para atendimento no seu
+              bairro em Santos.
+            </li>
+            <li>
+              <strong>Diagnóstico Transparente:</strong> Inspecionamos o circuito com instrumentos de
+              medição e informamos o valor antes de executar.
+            </li>
+            <li>
+              <strong>Execução com Garantia:</strong> Serviço limpo, conforme a norma técnica e com
+              garantia do trabalho realizado.
+            </li>
+          </ol>
+        </div>
+
+        <aside class="service-card" aria-label="Atendimento rápido pelo WhatsApp em Santos">
+          <div class="info-box">
+            <div class="info-header">
+              <div class="logo-badge" aria-hidden="true">E</div>
+              <div class="header-text">
+                <h3>Atendimento Rápido</h3>
+                <p>Eletricista em Santos</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="benefits-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Solicite um orçamento</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Consulte as formas de pagamento</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Agende o seu horário</span>
+            </li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20com%20eletricista%20em%20Santos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta btn-cta--whatsapp whatsapp-btn"
+            aria-label="Chamar Milton Ramos no WhatsApp para orçamento em Santos"
+          >
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Chamar no WhatsApp</span>
+          </a>
+
+          <p class="footer-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            Atendimento direto pelo WhatsApp
+          </p>
+        </aside>
+      </div>
+    </section>
+
+
+    
+    <!-- SEÇÃO 6: QUEBRA DE OBJEÇÕES E FAQ -->
+    <section aria-labelledby="faq-title" class="section-band section-navy">
+     <div class="container">
+      <h2 id="faq-title">Perguntas Frequentes</h2>
+
+      <article class="faq-item">
+        <h3>1. Vocês cobram taxa de visita técnica para orçamento?</h3>
+        <p>Para serviços simples ou diagnósticos rápidos via foto/vídeo no WhatsApp, passamos uma estimativa gratuita. Caso seja necessária visita presencial com testes de instrumentação na rede elétrica, informamos o valor da visita previamente — e esse valor é abatido caso você aprove o serviço.</p>
+      </article>
+
+     <article class="faq-item">
+        <h3>2. Os serviços seguem normas de segurança?</h3>
+        <p>Sim. Os serviços residenciais são executados conforme boas práticas e os requisitos aplicáveis da NBR 5410, NBR 5419 e NR 10.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>3. Quais são as formas de pagamento aceitas? Vocês emitem Nota Fiscal?</h3>
+        <p>Aceitamos Pix, dinheiro e cartões de crédito/débito (com opção de parcelamento). Emitimos Nota Fiscal de Serviço (NFS-e) e recibo de garantia para sua total segurança.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>4. Os serviços têm garantia?</h3>
+        <p>Sim. Todos os serviços executados contam com garantia legal (3 meses) sobre a mão de obra realizada, assegurando o perfeito funcionamento da sua instalação.
+        </p>
+      </article>
+    </div>
+</section>
+
+    <!-- SEÇÃO 7: CTA FINAL E RODAPÉ DE CONFIANÇA -->
+    <section aria-labelledby="chamada-final-title" class="section-band section-white"><div class="container">
+      <h2 id="chamada-final-title">Precisa Detectar uma Fuga de Energia em Santos?</h2>
+      <p>Não espere o disjuntor travar ou o superaquecimento piorar. <strong>Fale diretamente pelo WhatsApp com Milton Ramos</strong>, informe o bairro em Santos e descreva o que está acontecendo na sua instalação para agendar sua visita técnica.</p>
+      <div>
+        <a href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
+        <a href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14583.225611812948!2d-46.3555756128418!3d-23.967285099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce03d66478edbf%3A0x5f35bec3f61644a2!2sEletricista%20Residencial!5e0!3m2!1spt-BR!2sbr!4v1732378686296!5m2!1spt-BR!2sbr" target="_blank" rel="noopener noreferrer">Abrir no Maps</a>
+      </div>
+    </div></section>
+  </main>
+
+ <!-- SEÇÃO 7: CTA FINAL E RODAPÉ DE CONFIANÇA -->
+    <section aria-labelledby="chamada-final-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="chamada-final-title">Eletricista em Santos</h2>
+        <p>Problemas elétricos, disjuntores desarmando ou pane na instalação elétrica?</p>
+        <p>Conte com o técnico Milton Ramos!</p>
+        <a
+          href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-secondary"
+        >Pedir orçamento</a>
+
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14583.225611812948!2d-46.3555756128418!3d-23.967285099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce03d66478edbf%3A0x5f35bec3f61644a2!2sEletricista%20Residencial!5e0!3m2!1spt-BR!2sbr!4v1732378686296!5m2!1spt-BR!2sbr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de atendimento Eletricista Residencial em Santos"
+          ></iframe>
+        </div>
+
+        <p class="map-attribution">
+          <a href="https://maps.google.com/maps?ll=-23.967179,-46.336418&z=14&t=m&hl=pt-BR&gl=BR&mapclient=embed&cid=6860599356225373346">Abrir no Maps</a> — Dados cartográficos ©2026 Google |
+          <a href="https://www.google.com/intl/pt-BR_BR/help/terms_maps.html">Termos</a> |
+          <a href="https://www.google.com/maps/@-23.9671787,-46.3364176,14z/data=!10m1!1e1!12b1?source=apiv3&rapsrc=apiv3">Informar erro no mapa</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-heading">MILTON RAMOS ELETRICISTA RESIDENCIAL</p>
+        <p>
+          Atendimento residencial em Santos/SP (Gonzaga, Boqueirão, Ponta da Praia, Embaré,
+          Aparecida, Campo Grande, José Menino, Estuário e Pompeia), com mais de 30 anos de
+          experiência em manutenção e adequação elétrica conforme a NBR 5410.
+        </p>
+      </div>
+
+      <nav aria-label="Menu do rodapé" class="footer-nav">
+        <p class="footer-heading">MENU</p>
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contatos.html">Contatos</a></li>
+          <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <p class="footer-heading">REDES SOCIAIS</p>
+        <div class="social-links">
+          <a
+            href="https://www.facebook.com/eletricista.residencial.em.santos"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Acessar página no Facebook"
+          >
+            Facebook
+          </a>
+          <a
+            href="https://instagram.com/eletricista_em_santos"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Acessar perfil no Instagram"
+          >
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">
+      Eletricista Residencial — Santos/SP © Todos os direitos reservados
+    </p>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness", "Electrician"],
+        "@id": "https://www.eletricistasantos.com/#localbusiness",
+        "name": "Eletricista Residencial em Santos — Milton Ramos",
+        "description": "Atendimento elétrico residencial em Santos/SP com mais de 30 anos de experiência, diagnóstico técnico, troca de voltagem, chuveiros e detecção de fuga de corrente conforme a ABNT NBR 5410.",
+        "telephone": "+55-13-99174-6134",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Floriano Peixoto, 99",
+          "addressLocality": "Santos",
+          "addressRegion": "SP",
+          "postalCode": "11060-301",
+          "addressCountry": "BR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -23.9672851,
+          "longitude": -46.3555756
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Santos" },
+          { "@type": "Place", "name": "Gonzaga, Santos, SP" },
+          { "@type": "Place", "name": "Boqueirão, Santos, SP" },
+          { "@type": "Place", "name": "Ponta da Praia, Santos, SP" },
+          { "@type": "Place", "name": "Aparecida, Santos, SP" },
+          { "@type": "Place", "name": "Campo Grande, Santos, SP" },
+          { "@type": "Place", "name": "José Menino, Santos, SP" },
+          { "@type": "Place", "name": "Marapé, Santos, SP" },
+          { "@type": "Place", "name": "Estuário, Santos, SP" },
+          { "@type": "Place", "name": "Pompeia, Santos, SP" }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "125",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "sameAs": [
+          "https://www.facebook.com/eletricista.residencial.em.santos",
+          "https://instagram.com/eletricista_em_santos"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.eletricistasantos.com/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como saber se há fuga de corrente elétrica na residência?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desligue aparelhos, chuveiros e lâmpadas e observe se o medidor continua registrando consumo. Para identificar o ponto exato (umidade em conduítes, tomadas ou equipamentos), é feita medição com alicate amperímetro ou megôhmetro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Por que a fiação do chuveiro esquenta ou derrete?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O aquecimento ou derretimento costuma ocorrer por mau contato nos conectores, uso de cabos com bitola inferior à exigida pela potência do chuveiro ou disjuntor inadequado à instalação conforme a ABNT NBR 5410."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "É possível alterar uma tomada de 220V para 110V/127V sem trocar toda a fiação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Quando a tomada em 220V é alimentada por duas fases, pode-se reconfigurar uma das fases no quadro de disjuntores para obter 127V com segurança, desde que a fiação e os disjuntores comportem o circuito."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Há cobrança de visita técnica ou taxa de avaliação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As condições da visita técnica para o seu bairro em Santos são informadas previamente no WhatsApp antes do deslocamento e abatidas na execução do serviço aprovado, quando aplicável."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais são as formas de pagamento e a garantia do serviço?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aceitamos Pix, cartões de débito e crédito e dinheiro (consulte condições no atendimento) e fornecemos garantia sobre o serviço executado e materiais fornecidos conforme o escopo combinado."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</body>
+</html>
+
+
