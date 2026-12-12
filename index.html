@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eletricista Residencial em Santos</title>
+
+<!-- META DESCRIÇÃO: inserida logo abaixo do <title> dentro do <head> --> 
+<meta name="description" content="Eletricista residencial em Santos com Milton Ramos (+30 anos). Troca de voltagem 220V para 127V, chuveiros, ventiladores e fuga de energia conforme a NBR 5410." 
+/> 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /></head>
+
+<body class="page-home"><header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-title">Eletricista Residencial em Santos</a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-controls="header-right"
+        aria-expanded="false"
+        aria-label="Abrir menu de navegação"
+      >
+        ☰
+      </button>
+
+      <div id="header-right" class="header-right">
+        <nav id="main-nav" aria-label="Menu principal" class="main-nav">
+          <ul class="nav-list">
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contatos.html">Contatos</a></li>
+            <li class="has-submenu">
+              <button
+                type="button"
+                class="submenu-toggle"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="submenu-servicos"
+              >
+                Serviços <span aria-hidden="true">▾</span>
+              </button>
+              <ul id="submenu-servicos" class="submenu" aria-label="Submenu de serviços">
+                <li><a href="index.html#servicos-title">Troca de voltagem 220V/127V</a></li>
+                <li><a href="fuga-energia.html">Detecção de Fuga de Energia</a></li>
+                <li><a href="instalador-de-ventilador.html">Instalação de Ventilador de Teto</a></li>
+                <li><a href="chuveiro.html">Instalação de Chuveiro Elétrico</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+    <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const headerRight = document.getElementById('header-right');
+    const submenuToggle = document.querySelector('.submenu-toggle');
+    const submenu = document.getElementById('submenu-servicos');
+
+    if (menuToggle && headerRight && submenuToggle && submenu) {
+      menuToggle.addEventListener('click', () => {
+        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        menuToggle.setAttribute('aria-label', isExpanded ? 'Abrir menu de navegação' : 'Fechar menu de navegação');
+        headerRight.classList.toggle('is-open', !isExpanded);
+      });
+
+      submenuToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isExpanded = submenuToggle.getAttribute('aria-expanded') === 'true';
+        submenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        submenu.classList.toggle('is-open', !isExpanded);
+      });
+
+      submenu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+          submenuToggle.setAttribute('aria-expanded', 'false');
+          submenu.classList.remove('is-open');
+          headerRight.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.has-submenu')) {
+          submenuToggle.setAttribute('aria-expanded', 'false');
+          submenu.classList.remove('is-open');
+        }
+        if (!event.target.closest('.site-header')) {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+          headerRight.classList.remove('is-open');
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          submenuToggle.setAttribute('aria-expanded', 'false');
+          submenu.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+          headerRight.classList.remove('is-open');
+          menuToggle.focus();
+        }
+      });
+    }
+  </script>
+  <main id="main-content">
+
+<!-- SEÇÃO 1: PRIMEIRA DOBRA (HERO) -->
+    <section aria-labelledby="hero-title" class="section-band section-navy hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Eletricista Residencial em Santos</h1>
+          <p class="hero-subtitle">Milton Ramos | Atendimento rápido no Gonzaga, Boqueirão, Ponta da Praia e região.</p>
+          <p class="hero-lead">
+            Diagnóstico técnico preciso e reparos elétricos dentro da norma ABNT NBR 5410, com orçamento
+            transparente antes do serviço.
+          </p>
+          <p class="rating-pill">⭐⭐⭐⭐⭐ 4,8/5 (+125 avaliações reais no Google)</p>
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991746134&text=Ol%C3%A1!%20Achei%20seu%20site%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-whatsapp"
+          >Chamar no WhatsApp</a>
+        </div>
+
+        <figure class="hero-photo-wrap">
+          <img
+            src="assets/img/milton-ramos-eletricista-santos.jpg"
+            alt="foto: Milton Ramos eletricista em Santos SP"
+            class="hero-photo"
+          />
+        </figure>
+      </div>
+    </section>
+
+     <!-- SEÇÃO 2: RECONHECIMENTO DO PROBLEMA -->
+    <section aria-labelledby="urgencia-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="urgencia-title">
+          Disjuntor desarmando, Cheiro de Fio Queimado ou Conta de Luz Alta Sem Explicação?
+        </h2>
+        <p>
+          Falhas elétricas em casa exigem atenção imediata: improvisos aumentam o risco de choque
+          elétrico, aquecimento de condutores e curto-circuito. Se você precisa
+          <strong>instalar um chuveiro</strong>, <strong>adequar tomadas de 220V para 127V</strong> ou
+          resolver uma <strong>pane elétrica em Santos</strong>, conte com avaliação técnica e valor
+          combinado antes de iniciar o serviço.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: A SOLUÇÃO E ESCOPO -->
+    <section aria-labelledby="manutencao-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="manutencao-title">Instalação e Manutenção Técnica em Santos</h2>
+        <p>
+          Em casas e apartamentos de Santos, o atendimento é conduzido por
+          <strong>Milton Ramos</strong>, com <strong>mais de 30 anos de experiência prática</strong> em
+          manutenção elétrica residencial.
+        </p>
+        <p>
+          Na Baixada Santista, a maresia, a umidade constante e as variações de rede aceleram a
+          oxidação de bornes, o aquecimento de conexões e o desgaste de disjuntores. Por isso, todo
+          diagnóstico e reparo segue a <strong>ABNT NBR 5410</strong> (Instalações Elétricas de Baixa
+          Tensão), priorizando segurança contra choques e curtos, prevenção de sobrecargas e eficiência
+          energética.
+        </p>
+        <p class="bairros-box">
+          <strong>Bairros atendidos em Santos:</strong> Gonzaga, Ponta da Praia, Aparecida, Boqueirão,
+          Marapé, Campo Grande, José Menino, Estuário e Pompeia.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="servicos-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="servicos-title">Serviços Residenciais Especializados</h2>
+
+        <article class="service-item">
+          <figure class="service-media">
+            <img
+              src="assets/img/medicao-tomada-220v-campo-grande-santos.jpg"
+              alt="Medição de tensão elétrica em tomada residencial no bairro Campo Grande em Santos"
+              loading="lazy"
+            />
+            <figcaption>Medição de tomada no bairro Campo Grande, em Santos</figcaption>
+          </figure>
+          <div class="service-body">
+            <h3>Troca de Voltagem 220V para 127V</h3>
+            <p>
+              Como a rede padrão em Santos opera prioritariamente em 220V, a adaptação para
+              aparelhos em 110V/127V exige reconfiguração segura no quadro de distribuição.
+            </p>
+            <ul>
+              <li>
+                <strong>Procedimento:</strong> Identificação e separação de fases no quadro de
+                disjuntores, mantendo o equilíbrio de cargas sem risco de curto-circuito.
+              </li>
+              <li>
+                <strong>Aplicações:</strong> Circuitos para geladeiras, lavadoras de roupas, air
+                fryers e equipamentos importados.
+              </li>
+            </ul>
+            <p>
+              Saiba mais:
+              <a href="https://www.eletricistasantos.com/realizamos/troca-voltagem">
+                Troca de Voltagem de 220V para 110V/127V
+              </a>
+            </p>
+          </div>
+        </article>
+
+        <article class="service-item">
+          <figure class="service-media">
+            <img
+              src="assets/img/chuveiro-instalado-jose-menino-santos.jpg"
+              alt="Chuveiro elétrico instalado com segurança em apartamento no bairro José Menino, Santos"
+              loading="lazy"
+            />
+            <figcaption>Chuveiro instalado no bairro José Menino, em Santos</figcaption>
+          </figure>
+          <div class="service-body">
+            <h3>Instalação de Chuveiro Elétrico e Troca de Resistência</h3>
+            <p>
+              Instalação dimensionada de acordo com a potência nominal do chuveiro e a capacidade do
+              circuito dedicado.
+            </p>
+            <ul>
+              <li>
+                <strong>Segurança:</strong> Uso de conectores adequados e conferência de aterramento
+                para reduzir riscos de choques e superaquecimento da fiação.
+              </li>
+            </ul>
+            <p>
+              Saiba mais:
+              <a href="https://www.eletricistasantos.com/realizamos/troca-resistencia">
+                Instalação de Chuveiro e Troca de Resistência
+              </a>
+            </p>
+          </div>
+        </article>
+
+        <article class="service-item">
+          <figure class="service-media">
+            <img
+              src="assets/img/ventilador-de-teto-gonzaga-santos.jpg"
+              alt="Instalação de ventilador de teto em ambiente residencial no Gonzaga, Santos"
+              loading="lazy"
+            />
+            <figcaption>Instalação de ventilador de teto no Gonzaga, em Santos</figcaption>
+          </figure>
+          <div class="service-body">
+            <h3>Instalação de Ventilador de Teto</h3>
+            <p>
+              Montagem e fixação conforme as especificações do fabricante, respeitando o
+              balanceamento para evitar vibrações, ruídos e quedas.
+            </p>
+            <ul>
+              <li>
+                <strong>Compatibilidade:</strong> Modelos de marcas como Aliseu, Arno, Britânia,
+                Spirit, Mondial e Tron.
+              </li>
+            </ul>
+            <p>
+              Saiba mais:
+              <a href="https://www.eletricistasantos.com/realizamos/instalador-ventilador">
+                Instalador de Ventilador de Teto em Santos
+              </a>
+            </p>
+          </div>
+        </article>
+
+        <article class="service-item">
+          <figure class="service-media">
+            <img
+              src="assets/img/fuga-de-corrente-caixa-de-passagem.jpg"
+              alt="Inspeção de fiação em caixa de passagem para identificar fuga de corrente elétrica"
+              loading="lazy"
+            />
+            <figcaption>Inspeção em caixa de passagem para detecção de fuga de corrente</figcaption>
+          </figure>
+          <div class="service-body">
+            <h3>Visita Técnica para Detecção de Fuga de Corrente</h3>
+            <p>
+              Inspeção direcionada a circuitos, tomadas e pontos de conexão para identificar fugas de
+              corrente que comprometem a segurança e elevam o consumo.
+            </p>
+            <p>
+              Quando necessário, os reparos são executados para restabelecer o isolamento e a
+              proteção do circuito.
+            </p>
+            <p>
+              Saiba mais:
+              <a href="https://sites.google.com/view/eletricista-em-santos/servi%C3%A7os/fuga-energia">
+                Detecção de Fuga de Energia
+              </a>
+            </p>
+          </div>
+        </article>
+
+        <article class="service-item service-item--no-media">
+          <div class="service-body">
+            <h3>Diagnóstico e Medição de Fuga de Energia</h3>
+            <p>
+              Contas de energia fora do padrão costumam sinalizar fuga de corrente ou sobrecarga nos
+              circuitos residenciais.
+            </p>
+            <p>A avaliação técnica preventiva abrange:</p>
+            <ul>
+              <li>
+                <strong>Medição com Multímetro e Alicate Amperímetro:</strong> Verificação de fuga de
+                corrente em eletrodutos, tomadas e cargas.
+              </li>
+              <li>
+                <strong>Inspeção do Quadro de Distribuição:</strong> Identificação de conexões
+                frouxas, disjuntores aquecidos e condutores fora da faixa térmica.
+              </li>
+              <li>
+                <strong>Inspeção de Isolamento:</strong> Análise de cabos antigos ou com isolamento
+                comprometido que geram perdas contínuas.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<!-- SEÇÃO 4: AUTORIDADE E PROVA SOCIAL -->
+    <section aria-labelledby="avaliacoes-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="avaliacoes-title">O Que Dizem Nossos Clientes</h2>
+        <p class="rating-summary">⭐⭐⭐⭐⭐ 4,9/5 no Google</p>
+        <p>
+          Já são <a href="https://maps.app.goo.gl/m4Hk9V1aQcHLCVRU8">mais de 170 avaliações positivas</a> no Google, comprovando o
+          compromisso com <strong>pontualidade</strong> e <strong>satisfação</strong> do cliente,
+          aliados a <em>mais de 20 anos de experiência</em> e <em>mais de 2.000 TVs instaladas</em> em Santos.
+        </p>
+
+        <div class="reviews-list">
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/ricardo-souza.jpeg"
+                alt="Foto de perfil de Ricardo Souza, cliente atendido em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Ricardo Souza</strong>
+                <span>⭐⭐⭐⭐⭐ · Santos, SP</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                "Serviço impecável. O técnico foi muito cuidadoso com o painel da sala e a TV ficou
+                perfeita, sem nenhum fio aparecendo."
+              </p>
+            </blockquote>
+          </article>
+
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/ana-beatriz.jpeg"
+                alt="Foto de perfil de Ana Beatriz, cliente atendida em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Ana Beatriz</strong>
+                <span>⭐⭐⭐⭐⭐ · Santos, SP</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                "Instalou minha TV de 75 polegadas com total segurança. Explicou tudo sobre a
+                configuração da Smart TV. Recomendo!"
+              </p>
+            </blockquote>
+          </article>
+
+          <article class="review-card">
+            <header class="review-author">
+              <img
+                src="assets/img/marcia-o.jpeg"
+                alt="Foto de perfil de Marcia O., cliente atendida em Santos"
+                class="review-avatar"
+                width="48"
+                height="48"
+                loading="lazy"
+              />
+              <div class="review-meta">
+                <strong>Marcia O.</strong>
+                <span>⭐⭐⭐⭐⭐ · Santos, SP</span>
+              </div>
+            </header>
+            <blockquote>
+              <p>
+                "Pontual e muito profissional. Trouxe todo o material necessário e deixou tudo
+                limpo após o serviço. Nota 10."
+              </p>
+            </blockquote>
+          </article>
+        </div>
+
+        <div class="faixa-numeros-wrap">
+          <div class="faixa-numeros">
+            <div class="item">
+              <span class="icone" aria-hidden="true">🏆</span>
+              <span class="numero">+ 20</span>
+              <span class="label">Anos de Experiência</span>
+            </div>
+
+            <div class="item">
+              <span class="icone" aria-hidden="true">📺</span>
+              <span class="numero">+ 2.000</span>
+              <span class="label">TVs Instaladas</span>
+            </div>
+
+            <div class="item">
+              <span class="icone" aria-hidden="true">❤️</span>
+              <span class="numero">+ 170</span>
+              <span class="label">Avaliações no Google</span>
+            </div>
+          </div>
+        </div>
+        </div>
+    </section>
+
+<!-- SEÇÃO 5: COMO FUNCIONA (PASSO A PASSO) -->
+    <section aria-labelledby="contratar-title" class="section-band section-white">
+      <div class="container contratar-grid">
+        <div class="contratar-steps">
+          <h2 id="contratar-title">Como Agendar o Atendimento (4 passos simples):</h2>
+          <ol>
+            <li>
+              <strong>Contato Rápido:</strong> Clique no botão do WhatsApp e informe o tamanho da sua
+              TV.
+            </li>
+            <li>
+              <strong>Orçamento na Hora:</strong> Receba um orçamento transparente (com ou sem suporte
+              incluso).
+            </li>
+            <li>
+              <strong>Agendamento Flexível:</strong> Escolha o melhor horário de segunda a sábado,
+              das 8h às 17h.
+            </li>
+            <li>
+              <strong>Instalação Limpa e Garantida:</strong> Execução em cerca de 1h30 com
+              nivelamento a laser, organização de cabos e configuração dos seus apps.
+            </li>
+          </ol>
+        </div>
+
+        <aside class="card-container" aria-label="Solicite um orçamento de instalação de TV em Santos">
+          <!-- SVG de Linhas Decorativas de Fundo -->
+          <svg class="bg-lines" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="450" cy="250" r="200" stroke="#ffffff" stroke-width="1" stroke-dasharray="4 4" />
+            <circle cx="450" cy="250" r="320" stroke="#ffffff" stroke-width="1" />
+          </svg>
+
+          <!-- Ícone de TV Decorativo de Fundo -->
+          <div class="bg-tv-icon" aria-hidden="true">
+            <i class="fa-solid fa-tv"></i>
+            <i class="fa-solid fa-check check-overlay"></i>
+          </div>
+
+          <!-- Conteúdo Principal -->
+          <div class="content">
+            <h3 class="title">Solicite um Orçamento de Instalação de TV</h3>
+
+            <p class="description">
+              Orçamento gratuito!
+            </p>
+
+            <div class="buttons-wrapper">
+              <a
+                href="https://api.whatsapp.com/send?phone=5513991171478&text=Ol%C3%A1!%20Achei%20seu%20contato%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20instala%C3%A7%C3%A3o%20de%20TV."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+              >
+                <i class="fa-brands fa-whatsapp fa-lg" aria-hidden="true"></i>
+                Chamar no WhatsApp
+              </a>
+
+              <a href="tel:13991171478" class="btn btn-phone">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Falar com o técnico
+              </a>
+            </div>
+
+            <div class="footer-info">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Seg à Sáb · 8h às 17h · resposta rápida no horário comercial</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>   
+
+<!-- SEÇÃO 6: QUEBRA DE OBJEÇÕES E FAQ -->
+    <section aria-labelledby="faq-title" class="section-band section-navy">
+      <div class="container">
+        <h2 id="faq-title">Perguntas Frequentes (FAQ)</h2>
+
+        <article class="faq-item">
+          <h3><em>1. Preciso comprar o suporte antes de chamar?</em></h3>
+          <p>
+            Não necessariamente. Você pode informar pelo WhatsApp se já possui o suporte ou
+            solicitar a consultoria e o fornecimento de um suporte certificado compatível com o
+            padrão VESA e o peso da sua TV.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3><em>2. Como funciona o orçamento e o agendamento?</em></h3>
+          <p>
+            O orçamento é feito previamente pelo WhatsApp (13) 99117-1478 com base no
+            tamanho/modelo da TV e no tipo de superfície. O atendimento acontece de segunda a
+            sábado, das 8h às 17h, com possibilidade de agendamento para o mesmo dia conforme
+            disponibilidade.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3><em>3. Quais são as formas de pagamento?</em></h3>
+          <p>
+            O pagamento pode ser feito por Pix, dinheiro ou cartão de crédito.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3><em>4. Quanto tempo demora o serviço de instalação de uma TV?</em></h3>
+          <p>
+            Em média, uma instalação padrão — incluindo a marcação a laser, a fixação segura do
+            suporte na parede e a organização básica dos cabos — leva entre 1 hora e 1 hora e meia.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3><em>5. O serviço tem garantia e emissão de Nota Fiscal?</em></h3>
+          <p>
+            Sim. Oferecemos garantia formal de 3 meses sobre a fixação e o nivelamento, com emissão
+            de recibo de prestação de serviço (mediante solicitação prévia no orçamento).
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3><em>6. Existe cobrança de taxa de visita?</em></h3>
+          <p>
+            Não cobramos taxa de deslocamento para atendimentos nos bairros de cobertura em Santos.
+            O orçamento é 100% gratuito via WhatsApp.
+          </p>
+        </article>
+      </div>
+    </section>
+
+<!-- SEÇÃO 7: CTA FINAL E RODAPÉ DE CONFIANÇA -->
+    <section aria-labelledby="chamada-final-title" class="section-band section-white">
+      <div class="container">
+        <h2 id="chamada-final-title">Instalador de TV em Santos</h2>
+        <p>Sua TV instalada com segurança, sem fios aparentes e pronta para usar.</p>
+        <p>Conte com o técnico especialista Milton Santos (base no Boqueirão)!</p>
+        <a
+          href="https://api.whatsapp.com/send?phone=5513991171478&text=Ol%C3%A1!%20Vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20gratuito%20para%20instala%C3%A7%C3%A3o%20de%20TV."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-secondary"
+        >Pedir orçamento gratuito</a>
+
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3645.8393147511215!2d-46.325156126259195!3d-23.96612157658449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce03c2b9015c79%3A0x161aaff3d532bcc5!2sInstalador%20TV%20em%20Santos!5e0!3m2!1spt-BR!2sbr!4v1795953342141!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+        </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-heading">INSTALADOR DE TV EM SANTOS — MILTON SANTOS</p>
+        <p>
+          Técnico especializado na instalação de suportes de TV em  paredes, painéis e drywall,
+          com configuração completa de Smart TVs e integração de dispositivos. Atendimento em
+          Santos - SP, de segunda a sábado, das 08:00 às 17:00.
+        </p>
+      </div>
+
+      <nav aria-label="Menu do rodapé" class="footer-nav">
+        <p class="footer-heading">MENU</p>
+        <ul>
+          <li><a href="quem-somos.html">Quem Somos</a></li>
+          <li><a href="transparencia.html">Transparência</a></li>
+          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <p class="footer-heading">ATENDIMENTO</p>
+        <div class="social-links">
+          <a
+            href="https://api.whatsapp.com/send?phone=5513991171478"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chamar no WhatsApp (13) 99117-1478"
+          >
+            WhatsApp (13) 99117-1478
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">
+      © 2026 InstaladorTV.com - Referência em instalação de TV · Santos - SP
+    </p>
+  </footer>
+</body>
+</html>
